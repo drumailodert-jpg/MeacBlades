@@ -1,0 +1,16 @@
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Unpack
+        run: |
+          unzip -o MeacBlades*.zip
+          cp -r MeacBlades/. .
+          rm -rf MeacBlades MeacBlades*.zip
+          echo '<Project Sdk="Microsoft.NET.Sdk"><Import Project="..\tModLoader.targets" /><PropertyGroup><AssemblyName>MeacBlades</AssemblyName><LangVersion>latest</LangVersion></PropertyGroup></Project>' > MeacBlades.csproj
+      - uses: JamzOJamz/build-tmodloader-mod@v1
+        with:
+          tml-version: v2026.10.2.3
